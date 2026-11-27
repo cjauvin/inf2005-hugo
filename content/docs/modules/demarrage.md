@@ -21,7 +21,7 @@ Parcourez ensuite le site du cours, notamment pour :
 
 - connaître les thèmes traités dans les modules (section **Apprentissage** du menu) ;
 - avoir une idée de l'ampleur des textes de référence que vous aurez à étudier ;
-- découvrir la nature des activités proposées dans les modules et des évaluations notées : travaux pratiques, projet et examen final (section **Évaluation** du menu).
+- découvrir la nature des activités proposées dans les modules et des évaluations notées : travaux pratiques, examen mi-session, projet et examen final (section **Évaluation** du menu).
 
 ## Planification
 

@@ -543,7 +543,7 @@ qcm:
 
 # Examen final
 
-L'examen final compte pour 20 % de la note du cours. Il porte sur l'ensemble des modules et se passe après la remise du projet : la [feuille de route]({{< relref "/docs/a-propos/feuille-de-route" >}}) le prévoit à la semaine 15. Ici, vous trouverez quelques conseils ainsi qu'un examen d'entraînement pour vous préparer.
+L'examen final compte pour {{< ponderation >}} de la note du cours. Il porte sur l'ensemble des modules et se passe après la remise du projet : la [feuille de route]({{< relref "/docs/a-propos/feuille-de-route" >}}) le prévoit à la semaine 15. Ici, vous trouverez quelques conseils ainsi qu'un examen d'entraînement pour vous préparer.
 
 ## Un examen surveillé
 
@@ -552,6 +552,7 @@ L’examen final se déroule **à distance, sous télésurveillance**. Il est r�
 En pratique :
 
 - Vous recevez un avis de convocation **quatre semaines avant l'examen**. Il précise les dates et contient l'information utile pour vous préparer.
+- Pour passer l'examen, rendez-vous sur le site du cours, à la [page de l'examen final](https://ena.teluq.ca/mod/page/view.php?id=21348).
 - L'examen est offert pendant une **période de disponibilité de quelques jours**. Sauf exception, vous choisissez le moment qui vous convient à l'intérieur de cette période.
 - Préparez une **pièce d'identité officielle avec photo**, délivrée par un gouvernement (par exemple, un permis de conduire). Au moment de l'examen, vous devrez déclarer que vous êtes bien la personne autorisée à le faire.
 - Préparation à l’examen : Vous devez être en mesure de lire, de comprendre et d’analyser du code C++, ainsi que de maîtriser les concepts abordés dans le cours.

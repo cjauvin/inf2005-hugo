@@ -13,7 +13,7 @@ weight: 30
 - Utilisez le [gabarit Travail pratique 3](../../a-propos/ressources/gabarits/INF2005_Travail-Pratique-3.docx) (format .docx) pour consigner certaines informations relatives à la résolution des exercices.
 - Insérez des commentaires (lignes précédées de `//` ou paragraphes délimités par `/*` et `*/`) dans vos programmes pour en décrire les différents éléments ou étapes.
 - Faites la preuve du bon fonctionnement de votre programme en fournissant dans le gabarit une ou plusieurs copie-écrans témoignant de l’exécution du programme, et des résultats obtenus.
-- Quand vous avez fini les exercices, finissez de remplir le gabarit, compressez (.zip) l’ensemble des fichiers sources C++ (un pour chacun des quatre exercices) et déposez le tout sur le site de la TÉLUQ. Pour accéder au dépôt, rejoignez MaTÉLUQ puis En cours > INF 2005 > tableau présentant les différentes activités du cours.
+- Quand vous avez fini les exercices, finissez de remplir le gabarit, compressez (.zip) l’ensemble des fichiers sources C++ (un pour chacun des quatre exercices) et déposez le tout sur le site du cours, à la [page de remise du travail pratique 3](https://ena.teluq.ca/mod/assign/view.php?id=22410).
 {{< /boite >}}
 
 {{< boite type="contenu" >}}
@@ -26,10 +26,10 @@ weight: 30
 - [2 Rappel : compiler et exécuter un fichier C++](#rappel-compiler-et-executer-un-fichier-c)
   - [2.1 Dans VS Code](#dans-vs-code)
   - [2.2 Dans Jupyter Notebook ou Google Colab](#dans-jupyter-notebook-ou-google-colab)
-- [3 Exercice 1 – Analyse de notes avec fonctions et tableaux (3 pts)](#exercice-1-analyse-de-notes-avec-fonctions-et-tableaux-3-pts)
-- [4 Exercice 2 – Matrices et fonctions (4 pts)](#exercice-2-matrices-et-fonctions-4-pts)
-- [5 Exercice 3 – Tri, recherche et comparaisons (4 pts)](#exercice-3-tri-recherche-et-comparaisons-4-pts)
-- [6 Exercice 4 – Analyse de chaînes de caractères (4 pts)](#exercice-4-analyse-de-chaines-de-caracteres-4-pts)
+- [3 Exercice 1 – Analyse de notes avec fonctions et tableaux ({{% points 1 %}})](#exercice-1-analyse-de-notes-avec-fonctions-et-tableaux)
+- [4 Exercice 2 – Matrices et fonctions ({{% points 2 %}})](#exercice-2-matrices-et-fonctions)
+- [5 Exercice 3 – Tri, recherche et comparaisons ({{% points 3 %}})](#exercice-3-tri-recherche-et-comparaisons)
+- [6 Exercice 4 – Analyse de chaînes de caractères ({{% points 4 %}})](#exercice-4-analyse-de-chaines-de-caracteres)
 - [7 Barème récapitulatif](#bareme-recapitulatif)
 - [8 Critères généraux d'évaluation](#criteres-generaux-d-evaluation)
 
@@ -94,7 +94,7 @@ g++ -std=c++17 -Wall -Wextra TP3_exercice1.cpp -o exercice1
 ./exercice1
 ```
 
-## 3. Exercice 1 – Analyse de notes avec fonctions et tableaux (3 pts) {#exercice-1-analyse-de-notes-avec-fonctions-et-tableaux-3-pts}
+## 3. Exercice 1 – Analyse de notes avec fonctions et tableaux ({{% points 1 %}}) {#exercice-1-analyse-de-notes-avec-fonctions-et-tableaux}
 
 On souhaite analyser les notes obtenues par un groupe d'étudiantes et d'étudiants dans le cours INF 2005.
 
@@ -164,7 +164,7 @@ Nombre de reussites : 4
 Fichier attendu : `TP3_exercice1.cpp`. Inclure une capture d'écran avec des notes valides et une capture montrant le refus d'une note invalide.
 {{< /boite >}}
 
-## 4. Exercice 2 – Matrices et fonctions (4 pts) {#exercice-2-matrices-et-fonctions-4-pts}
+## 4. Exercice 2 – Matrices et fonctions ({{% points 2 %}}) {#exercice-2-matrices-et-fonctions}
 
 On souhaite manipuler deux matrices carrées contenant des entiers.
 
@@ -230,7 +230,7 @@ Maximum de la matrice somme : 59
 Fichier attendu : `TP3_exercice2.cpp`. Inclure une capture d'écran montrant les deux matrices, la matrice somme, le produit *A* × *B* et les statistiques demandées.
 {{< /boite >}}
 
-## 5. Exercice 3 – Tri, recherche et comparaisons (4 pts) {#exercice-3-tri-recherche-et-comparaisons-4-pts}
+## 5. Exercice 3 – Tri, recherche et comparaisons ({{% points 3 %}}) {#exercice-3-tri-recherche-et-comparaisons}
 
 On souhaite trier un tableau d'entiers, puis rechercher une valeur dans ce tableau.
 
@@ -291,7 +291,7 @@ Nombre de comparaisons : 3
 Fichier attendu : `TP3_exercice3.cpp`. Inclure une capture d'écran avec une valeur présente et une autre avec une valeur absente.
 {{< /boite >}}
 
-## 6. Exercice 4 – Analyse de chaînes de caractères (4 pts) {#exercice-4-analyse-de-chaines-de-caracteres-4-pts}
+## 6. Exercice 4 – Analyse de chaînes de caractères ({{% points 4 %}}) {#exercice-4-analyse-de-chaines-de-caracteres}
 
 On souhaite analyser une phrase entrée par l'utilisateur.
 
@@ -354,17 +354,7 @@ Fichier attendu : `TP3_exercice4.cpp`. Inclure une capture d'écran avec une let
 
 ## 7. Barème récapitulatif {#bareme-recapitulatif}
 
-{{< boite type="bareme" >}}
-
-| Élément évalué | Points |
-|---|---|
-| Exercice 1 – Analyse de notes avec fonctions et tableaux | 3 |
-| Exercice 2 – Matrices et fonctions | 4 |
-| Exercice 3 – Tri, recherche et comparaisons | 4 |
-| Exercice 4 – Analyse de chaînes de caractères | 4 |
-| **Total** | **15** |
-
-{{< /boite >}}
+{{< bareme >}}
 
 ## 8. Critères généraux d'évaluation {#criteres-generaux-d-evaluation}
 

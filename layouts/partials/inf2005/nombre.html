@@ -1,0 +1,11 @@
+{{- /*
+  Met un nombre en forme à la française : 5 → « 5 », 1.5 → « 1,5 ».
+  Utilisation : {{ partial "inf2005/nombre.html" 1.5 }}
+*/ -}}
+{{- $texte := "" -}}
+{{- if eq (math.Floor .) (float .) -}}
+  {{- $texte = string (int .) -}}
+{{- else -}}
+  {{- $texte = replace (string .) "." "," -}}
+{{- end -}}
+{{- return $texte -}}

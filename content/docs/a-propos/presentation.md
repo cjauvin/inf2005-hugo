@@ -20,12 +20,14 @@ Une IA peut aujourd'hui écrire une fonction ou une classe en quelques secondes.
 {{< boite type="objectif" >}}
 À la fin du cours, vous devriez être capable de :
 
-- expliquer les principes de la programmation orientée objet et la distinguer des autres façons de programmer ;
-- concevoir une application simple en identifiant ses classes, leurs responsabilités et leurs relations ;
-- écrire, compiler, tester et corriger des programmes C++ ;
-- utiliser l'héritage, le polymorphisme et la bibliothèque standard pour construire des programmes réutilisables ;
-- participer à l'élaboration de programmes plus complexes.
+- expliquer les principes de l'approche orientée objet (abstraction, encapsulation, héritage et polymorphisme) et en montrer l'intérêt par rapport à la programmation procédurale ;
+- concevoir une solution orientée objet à un problème simple, en identifiant les classes, leurs attributs, leurs méthodes et leurs responsabilités, et en justifiant les relations entre elles (association, composition ou héritage) ;
+- écrire, compiler, tester et corriger des programmes C++ à l'aide des types de base, des structures de contrôle, des fonctions, des tableaux et des chaînes de caractères, et prévoir le résultat d'un programme à la lecture de son code ;
+- mettre en œuvre des classes en C++ en utilisant l'héritage, les fonctions virtuelles et la surcharge d'opérateurs pour produire du code réutilisable et facile à faire évoluer ;
+- utiliser la bibliothèque standard du C++ (conteneurs, itérateurs, algorithmes et fichiers) pour résoudre des problèmes de programmation courants ;
+- expliquer les notions de base de la programmation parallèle et distribuée (processus, threads, synchronisation, modèle client-serveur, sockets) et les situer dans un programme C++.
 {{< /boite >}}
+
 
 ## Le cours en bref
 
@@ -33,26 +35,70 @@ Une IA peut aujourd'hui écrire une fonction ou une classe en quelques secondes.
 - **Environnement** : C++17, avec VS Code et le compilateur `g++` ; Google Colab ou Jupyter Notebook en solution de remplacement.
 - **Encadrement** : une personne tutrice vous accompagne tout au long du cours, principalement par courriel. Elle répond à vos questions sur les textes et les consignes, vous conseille sur votre cheminement et évalue vos travaux en vous donnant une rétroaction détaillée.
 
-### Votre parcours
+### Contenu
 
-La section **Apprentissage** vous guide du premier programme jusqu'aux notions avancées :
+Le cours comprend cinq modules :
 
-- [Démarrage]({{< relref "/docs/modules/demarrage" >}}) : pour bien commencer.
-- [Module 1]({{< relref "/docs/modules/module-1" >}}) – Introduction à l'approche orientée objet : objets, classes, abstraction, encapsulation, héritage et polymorphisme, vus sous l'angle de la conception.
-- [Module 2]({{< relref "/docs/modules/module-2" >}}) – Premiers pas en C++ : écrire, compiler et exécuter un programme ; variables, entrées-sorties, opérateurs, conditions et boucles.
-- [Module 3]({{< relref "/docs/modules/module-3" >}}) – Fonctions, tableaux, tri, recherche et chaînes de caractères.
-- [Module 4]({{< relref "/docs/modules/module-4" >}}) – Vos premières classes C++, l'héritage, le polymorphisme et des notions avancées : surcharge d'opérateurs, fonctions amies, fichiers et bibliothèque standard (STL). Son [annexe]({{< relref "/docs/modules/module-4/module-4-annexe" >}}) propose des approfondissements, dont un projet en plusieurs fichiers.
-- [Module 5]({{< relref "/docs/modules/module-5" >}}) – Programmation parallèle, distribuée et réseau : threads, mutex, sockets et patrons (*templates*).
-- [Clôture]({{< relref "/docs/modules/cloture" >}}) : pour faire le bilan.
+- **Module 1 - Concepts de l'orienté objet** : objets, classes et instances ; attributs, méthodes et responsabilités ; abstraction, encapsulation et contrôle d'accès ; relations entre objets, héritage et polymorphisme ; étude de cas de conception.
+- **Module 2 - Premiers programmes en C++** : environnement de travail (éditeur, compilateur, terminal) ; compilation et erreurs courantes ; variables et types ; entrées-sorties ; opérateurs ; structures conditionnelles et boucles.
+- **Module 3 - Fonctions, tableaux et chaînes de caractères** : définition et appel de fonctions ; portée des variables ; passage par valeur et par référence ; tableaux à une et deux dimensions ; algorithmes de recherche et de tri ; chaînes `std::string` et chaînes C.
+- **Module 4 - Classes, héritage et polymorphisme en C++** : classes, constructeurs et destructeurs ; héritage public, protégé et privé ; fonctions virtuelles et polymorphisme ; héritage multiple et interfaces ; surcharge d'opérateurs, fonctions amies et pointeur `this` ; fichiers ; bibliothèque standard (conteneurs, itérateurs, algorithmes).
+- **Module 5 - Programmation parallèle et distribuée** : architectures parallèles ; programmes séquentiels, parallèles, multitâches et distribués ; modèle client-serveur et middleware ; processus, threads et synchronisation ; sockets ; bibliothèques scientifiques et patrons de classes.
 
-Chaque module combine un texte de référence, de nombreux exemples de code à compiler et à modifier, et de courtes activités (« À essayer », « Exercice guidé ») pour vérifier votre compréhension au fur et à mesure.
+### Démarche d'apprentissage
 
-La section **Évaluation** du menu regroupe vos quatre travaux pratiques, le projet et l'examen final.
+Le cours se suit à votre rythme, en mode asynchrone. Une feuille de route propose un cheminement de 15 semaines, à raison d'environ neuf heures d'études par semaine. Vous pouvez l'adapter à vos disponibilités et en générer une version PDF.
 
-La formation à distance demande de la discipline et fait appel à votre autonomie. Si elle est nouvelle pour vous, consultez les sections *Stratégies d'étude* et *L'art de vivre ses études* du site de la TÉLUQ : vous y trouverez de précieux conseils.
+Chaque module comprend des activités d'apprentissage :
+
+- la lecture des notes de cours, ponctuée d'exemples de code commentés que vous pouvez compiler et exécuter dans votre environnement ou dans un notebook ;
+- un questionnaire d'autoévaluation en fin de module. Il n'est pas noté : vous voyez la bonne réponse et une explication dès que vous répondez, avec un lien vers la section du cours à revoir.
+
+Avant chacun des deux examens, un examen d'entraînement vous permet de vous exercer dans des conditions proches de celles de l'examen : 30 questions sur les modules 1 à 3 pour l'examen mi-session, et 20 questions sur l'ensemble du cours pour l'examen final. Comme les questionnaires, ces examens d'entraînement ne sont pas notés.
+
+Les apprentissages sont évalués par :
+
+- quatre travaux pratiques : TP 1 ({{< ponderation "travail-pratique-1" >}}), TP 2 ({{< ponderation "travail-pratique-2" >}}), TP 3 ({{< ponderation "travail-pratique-3" >}}) et TP 4 ({{< ponderation "travail-pratique-4" >}}) ;
+- un examen mi-session sous télésurveillance ({{< ponderation "examen-mi-session" >}}), sans IA ni documentation : un questionnaire à choix multiple sur les modules 1, 2 et 3 ;
+- un projet de programmation ({{< ponderation "projet" >}}), à réaliser en 5 jours ;
+- un examen final sous télésurveillance ({{< ponderation "examen-final" >}}), sans IA ni documentation.
+
+Tout au long du cours, une personne tutrice vous accompagne et corrige vos travaux.
+
+### Matériel didactique
+
+Aucun manuel n'est requis. Le matériel du cours est entièrement accessible en ligne, sur le site Web du cours :
+
+- les notes de cours des cinq modules, avec leurs exemples de code ;
+- les questionnaires d'autoévaluation et les deux examens d'entraînement ;
+- les énoncés des travaux pratiques et les gabarits de rapport (Word) ;
+- une sélection de références gratuites en français et en anglais (cours en ligne, références du langage, outils).
+
+Logiciels requis, gratuits :
+
+- Visual Studio Code avec le compilateur g++ (norme C++17) ;
+- ou, si vous ne pouvez pas les installer, un notebook : Google Colab, en ligne et sans installation, ou Jupyter Notebook.
+
+Pour les deux examens, mi-session et final, vous aurez besoin d'un ordinateur conforme aux exigences de la TÉLUQ pour la télésurveillance (caméra et micro) et d'une pièce d'identité officielle avec photo.
 
 ## L'IA générative dans ce cours
 
-Vous pouvez utiliser des outils d'IA générative (Copilot, ChatGPT, Gemini, etc.) dans ce cours, y compris pour vos travaux, à condition de le faire de façon éthique, intègre et responsable, comme le prévoit l'[énoncé institutionnel de l'Université TÉLUQ](https://bibliotheque.teluq.ca/c.php?g=742145). Concrètement, citez l'IA dans votre travail et dans votre liste de références, et documentez les requêtes utilisées ainsi que les réponses obtenues. Servez-vous-en pour comprendre, explorer ou déboguer, pas pour penser à votre place : assurez-vous de pouvoir expliquer tout le code que vous remettez, car vous demeurez responsable de toute erreur, omission ou « hallucination » qu'il contient. Une utilisation littérale (copier-coller) ou déguisée qui empêche d'évaluer vos compétences constitue une infraction au [Règlement disciplinaire sur l'intégrité intellectuelle](https://www.teluq.ca/site/documents/universite/reglement-integrite-intellectuelle.pdf). Les consignes de chaque évaluation peuvent préciser ou restreindre cet usage : lisez-les attentivement.
+### Utilisation de l'intelligence artificielle générative dans les activités d'évaluation des cours
 
-Pour aller plus loin : la formation [Étudier à l'ère de l'IA](https://plagiat-integrite.teluq.ca/etudier-ere-ia/) et la page [Savoir citer](https://bibliotheque.teluq.ca/c.php?g=728431&p=5225468) de la Bibliothèque (section « Intelligence artificielle générative »).
+L'Université TÉLUQ reconnaît l'intelligence artificielle (IA) générative comme faisant partie de son environnement. Dans ce cours, vous pouvez utiliser des outils d'IA générative (Copilot, ChatGPT, Gemini, etc.) pour les **travaux pratiques** et pour le **projet**. Leur utilisation est toutefois **interdite pendant l'examen mi-session et l'examen final**, qui se déroulent sous télésurveillance.
+
+L'IA doit vous **assister** dans votre travail de programmation, pas écrire le code à votre place. Utilisez-la par exemple pour comprendre une notion, explorer une approche ou trouver la cause d'une erreur. Vous devez demeurer capable d'écrire du code C++ sans l'aide de l'IA : c'est ce que les deux examens évaluent.
+
+Cette utilisation doit être éthique, intègre et responsable, comme le prévoit l'[énoncé institutionnel de l'Université TÉLUQ](https://bibliotheque.teluq.ca/c.php?g=742145). Vous devez respecter les conditions suivantes :
+
+- citer l'IA générative dans votre travail et dans votre liste de références ;
+- documenter les requêtes utilisées pour dialoguer avec l'IA et les réponses obtenues ;
+- respecter les conditions supplémentaires que peuvent prévoir les consignes de chaque évaluation.
+
+**Vous êtes responsable de votre code.** Vous devez pouvoir expliquer tout le code que vous remettez, et vous répondez de toute erreur, omission ou « hallucination » provenant d'un contenu généré par l'IA.
+
+Une utilisation littérale (copier-coller) ou déguisée de contenus issus de l'IA qui empêche d'évaluer vos connaissances ou vos compétences constitue une infraction au [Règlement disciplinaire sur l'intégrité intellectuelle](https://www.teluq.ca/site/documents/universite/reglement-integrite-intellectuelle.pdf). Une telle infraction est passible de sanctions.
+
+### Intégrité intellectuelle
+
+L'Université TÉLUQ possède un [Règlement disciplinaire sur l'intégrité intellectuelle](https://www.teluq.ca/site/documents/universite/reglement-integrite-intellectuelle.pdf) qui sanctionne les infractions liées aux études. Toute forme de plagiat, de tricherie et de fraude intellectuelle peut entraîner une ou plusieurs sanctions pouvant aller jusqu'à l'exclusion. Nous vous invitons à consulter le site [Parlons intégrité… et plagiat](https://plagiat-integrite.teluq.ca/) pour en savoir davantage sur l'intégrité intellectuelle et ses manquements.

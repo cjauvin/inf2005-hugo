@@ -10,8 +10,13 @@
           lien: "/docs/modules/module-1"
         - nom: "Travail pratique 1"   # activité
           lien: "/docs/evaluation/travail-pratique-1"
-          ponderation: "10 %"         # présent = évaluation (case rose), absent = étude (case bleue)
+          evaluation: "travail-pratique-1"  # présent = évaluation (case rose), absent = étude (case bleue)
           semaines: [2]
+
+  « evaluation » est la clé de l'évaluation dans data/evaluations.yaml : sa pondération (« 5 % ») en
+  est calculée. Une pondération fixe reste possible avec « ponderation: "10 %" » à la place.
+  Le shortcode avertit à la compilation si le total des pondérations de data/evaluations.yaml n'est
+  pas 100 %.
 
   Les choix de l'étudiant sont enregistrés dans son navigateur. La clé dépend du contenu de la
   feuille proposée : si elle change, chacun repart de la nouvelle version.
@@ -19,6 +24,13 @@
 {{- $fr := .Page.Params.feuille_route -}}
 {{- $n := int ($fr.semaines | default 15) -}}
 {{- $cle := printf "inf2005-feuille-route-%s" (md5 (jsonify $fr)) -}}
+{{- $somme := 0 -}}
+{{- range $evaluation, $_ := hugo.Data.evaluations -}}
+  {{- $somme = add $somme (partial "inf2005/ponderation.html" $evaluation) -}}
+{{- end -}}
+{{- if ne $somme 100 -}}
+  {{- warnf "data/evaluations.yaml : le total des pondérations est de %v %% au lieu de 100 %%" $somme -}}
+{{- end -}}
 <style>
 .inf2005-fdr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1.25rem 0 .5rem; }
 .inf2005-fdr-actions label { font-size: .9em; }
@@ -91,14 +103,18 @@
         {{- else }}
         {{- $semaines := $l.semaines | default slice -}}
         {{- $premiere := cond (gt (len $semaines) 0) (index (sort $semaines) 0) 0 -}}
-        <tr data-ligne="{{ $i }}" data-type="{{ cond (isset $l "ponderation") "evaluation" "etude" }}"
-            data-ponderation="{{ $l.ponderation }}" data-defaut="{{ jsonify $semaines }}">
+        {{- $ponderation := $l.ponderation -}}
+        {{- with $l.evaluation -}}
+          {{- $ponderation = print (partial "inf2005/nombre.html" (partial "inf2005/ponderation.html" .)) " %" -}}
+        {{- end }}
+        <tr data-ligne="{{ $i }}" data-type="{{ cond (or (isset $l "ponderation") (isset $l "evaluation")) "evaluation" "etude" }}"
+            data-ponderation="{{ $ponderation }}" data-defaut="{{ jsonify $semaines }}">
           <th>{{ with $l.lien }}<a href="{{ relref $.Page . }}">{{ $l.nom }}</a>{{ else }}{{ $l.nom }}{{ end }}</th>
           {{- range $s := seq $n }}
           {{- $actif := in $semaines $s }}
           <td data-s="{{ $s }}" tabindex="0" role="button" aria-label="{{ $l.nom }}, semaine {{ $s }}"
               aria-pressed="{{ $actif }}"{{ if $actif }} class="inf2005-fdr-actif"{{ end }}>
-            {{- if and $actif (eq $s $premiere) }}{{ $l.ponderation }}{{ end -}}
+            {{- if and $actif (eq $s $premiere) }}{{ $ponderation }}{{ end -}}
           </td>
           {{- end }}
         </tr>

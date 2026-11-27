@@ -1,0 +1,26 @@
+{{- /*
+  Points d'un élément (exercice ou partie) d'une évaluation, d'après data/evaluations.yaml.
+
+  Utilisation :
+    {{% points 2 %}}                        → « 1 point » : élément n° 2 de l'évaluation de la page courante
+    {{% points "travail-pratique-1" 2 %}}   → même chose, pour une évaluation nommée
+  « point » s'accorde : « 1 point », « 1,5 point », « 2 points ».
+  Employer la forme {{% %}}, et non {{< >}} : dans un titre, la seconde laisse un code interne
+  (HAHAHUGOSHORTCODE…) dans la table des matières de droite.
+*/ -}}
+{{- $cle := .Page.File.ContentBaseName -}}
+{{- $numero := .Get 0 -}}
+{{- if eq (len .Params) 2 -}}
+  {{- $cle = .Get 0 -}}
+  {{- $numero = .Get 1 -}}
+{{- end -}}
+{{- $e := index hugo.Data.evaluations $cle -}}
+{{- if not $e -}}
+  {{- errorf "%s : évaluation « %s » introuvable dans data/evaluations.yaml" .Position $cle -}}
+{{- end -}}
+{{- $numero = int $numero -}}
+{{- if or (lt $numero 1) (gt $numero (len $e.elements)) -}}
+  {{- errorf "%s : l'évaluation « %s » n'a pas d'élément n° %d" .Position $cle $numero -}}
+{{- end -}}
+{{- $p := (index $e.elements (sub $numero 1)).points -}}
+{{- print (partial "inf2005/nombre.html" $p) " " (cond (ge $p 2) "points" "point") -}}

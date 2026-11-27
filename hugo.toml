@@ -4,6 +4,14 @@ defaultContentLanguage = 'fr'
 title = 'INF 2005 – Programmation orientée objet avec C++'
 theme = 'hugo-book'
 
+# Liens ajoutés au menu de gauche, sous les pages (donc après « Signaler une erreur »).
+# Un lien vers un autre site s'ouvre dans un nouvel onglet ; « title » est l'infobulle.
+[[menus.after]]
+  name = 'Remises sur ENA'
+  title = 'Page ENA du cours : dépôt des travaux pratiques et du projet (nouvel onglet)'
+  url = 'https://ena.teluq.ca/course/section.php?id=4413'
+  weight = 10
+
 [markup.highlight]
   style = 'github'      # couleurs des cellules de code
 

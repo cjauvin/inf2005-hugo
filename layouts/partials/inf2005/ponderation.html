@@ -1,0 +1,19 @@
+{{- /*
+  Renvoie la pondération (un nombre, en % de la note finale) de l'évaluation dont la clé est passée
+  en contexte, d'après data/evaluations.yaml : le champ « ponderation » s'il existe (examens), sinon
+  le total des points de ses éléments (travaux pratiques, projet).
+  Utilisation : {{ $p := partial "inf2005/ponderation.html" "travail-pratique-1" }}
+*/ -}}
+{{- $e := index hugo.Data.evaluations . -}}
+{{- if not $e -}}
+  {{- errorf "data/evaluations.yaml : évaluation « %s » introuvable" . -}}
+{{- end -}}
+{{- $total := 0 -}}
+{{- with $e.ponderation -}}
+  {{- $total = . -}}
+{{- else -}}
+  {{- range $e.elements -}}
+    {{- $total = add $total .points -}}
+  {{- end -}}
+{{- end -}}
+{{- return $total -}}

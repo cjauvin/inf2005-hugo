@@ -13,7 +13,7 @@ weight: 20
 - Utilisez le [gabarit Travail pratique 2](../../a-propos/ressources/gabarits/INF2005_Travail-Pratique-2.docx) (format .docx) pour consigner certaines informations relatives à la résolution des exercices.
 - Insérez des commentaires (lignes précédées de `//` ou paragraphes délimités par `/*` et `*/`) dans vos programmes pour en décrire les différents éléments ou étapes.
 - Faites la preuve du bon fonctionnement de votre programme en fournissant dans le gabarit une ou plusieurs copie-écrans témoignant de l’exécution du programme, et des résultats obtenus.
-- Quand vous avez fini les exercices, finissez de remplir le gabarit, compressez (.zip) l’ensemble des fichiers sources C++ (un pour chacun des quatre exercices) et déposez le tout sur le site de la TÉLUQ. Pour accéder au dépôt, rejoignez MaTÉLUQ puis En cours > INF 2005 > tableau présentant les différentes activités du cours.
+- Quand vous avez fini les exercices, finissez de remplir le gabarit, compressez (.zip) l’ensemble des fichiers sources C++ (un pour chacun des quatre exercices) et déposez le tout sur le site du cours, à la [page de remise du travail pratique 2](https://ena.teluq.ca/mod/assign/view.php?id=22389).
 {{< /boite >}}
 
 {{< boite type="contenu" >}}
@@ -26,10 +26,10 @@ weight: 20
 - [2 Rappel : compiler et exécuter un fichier C++](#rappel-compiler-et-executer-un-fichier-c)
   - [2.1 Dans VS Code](#dans-vs-code)
   - [2.2 Dans Jupyter Notebook ou Google Colab](#dans-jupyter-notebook-ou-google-colab)
-- [3 Exercice 1 – Convertisseur de devises (2 pts)](#exercice-1-convertisseur-de-devises-2-pts)
-- [4 Exercice 2 – Table de multiplication (2 pts)](#exercice-2-table-de-multiplication-2-pts)
-- [5 Exercice 3 – Carrés inférieurs à une limite (2 pts)](#exercice-3-carres-inferieurs-a-une-limite-2-pts)
-- [6 Exercice 4 – Analyse du temps de travail (4 pts)](#exercice-4-analyse-du-temps-de-travail-4-pts)
+- [3 Exercice 1 – Convertisseur de devises ({{% points 1 %}})](#exercice-1-convertisseur-de-devises)
+- [4 Exercice 2 – Table de multiplication ({{% points 2 %}})](#exercice-2-table-de-multiplication)
+- [5 Exercice 3 – Carrés inférieurs à une limite ({{% points 3 %}})](#exercice-3-carres-inferieurs-a-une-limite)
+- [6 Exercice 4 – Analyse du temps de travail ({{% points 4 %}})](#exercice-4-analyse-du-temps-de-travail)
 - [7 Barème récapitulatif](#bareme-recapitulatif)
 - [8 Critères généraux d'évaluation](#criteres-generaux-d-evaluation)
 
@@ -93,7 +93,7 @@ g++ -std=c++17 -Wall -Wextra TP2_exercice1.cpp -o exercice1
 ./exercice1
 ```
 
-## 3. Exercice 1 – Convertisseur de devises (2 pts) {#exercice-1-convertisseur-de-devises-2-pts}
+## 3. Exercice 1 – Convertisseur de devises ({{% points 1 %}}) {#exercice-1-convertisseur-de-devises}
 
 On souhaite convertir une somme exprimée en dollars canadiens vers l'euro selon plusieurs taux de change.
 
@@ -131,7 +131,7 @@ Entrez un montant en dollars canadiens : 200
 Fichier attendu : `TP2_exercice1.cpp`. Inclure une capture d'écran avec un montant valide et une capture d'écran avec un montant invalide.
 {{< /boite >}}
 
-## 4. Exercice 2 – Table de multiplication (2 pts) {#exercice-2-table-de-multiplication-2-pts}
+## 4. Exercice 2 – Table de multiplication ({{% points 2 %}}) {#exercice-2-table-de-multiplication}
 
 Écrire un programme qui affiche la table de multiplication d'un nombre entré par l'utilisateur. Le nombre doit être compris entre `1` et `10`.
 
@@ -178,7 +178,7 @@ Nombre de résultats impairs : 5
 Fichier attendu : `TP2_exercice2.cpp`. Inclure une capture d'écran avec une valeur invalide puis une valeur valide.
 {{< /boite >}}
 
-## 5. Exercice 3 – Carrés inférieurs à une limite (2 pts) {#exercice-3-carres-inferieurs-a-une-limite-2-pts}
+## 5. Exercice 3 – Carrés inférieurs à une limite ({{% points 3 %}}) {#exercice-3-carres-inferieurs-a-une-limite}
 
 Afficher tous les carrés inférieurs ou égaux à un nombre *limite* choisi par l'utilisateur.
 
@@ -222,7 +222,7 @@ Somme des carres : 650
 Fichier attendu : `TP2_exercice3.cpp`. Inclure une capture d'écran avec une limite valide et une capture d'écran montrant la validation d'une limite invalide.
 {{< /boite >}}
 
-## 6. Exercice 4 – Analyse du temps de travail (4 pts) {#exercice-4-analyse-du-temps-de-travail-4-pts}
+## 6. Exercice 4 – Analyse du temps de travail ({{% points 4 %}}) {#exercice-4-analyse-du-temps-de-travail}
 
 Une entreprise souhaite estimer le temps de travail perdu et le coût associé aux pauses extérieures prises par certains employés.
 
@@ -283,17 +283,7 @@ Fichier attendu : `TP2_exercice4.cpp`. Inclure une capture d'écran avec les val
 
 ## 7. Barème récapitulatif {#bareme-recapitulatif}
 
-{{< boite type="bareme" >}}
-
-| Élément évalué | Points |
-|---|---|
-| Exercice 1 – Convertisseur de devises amélioré | 2 |
-| Exercice 2 – Table de multiplication contrôlée | 2 |
-| Exercice 3 – Carrés inférieurs à une limite | 2 |
-| Exercice 4 – Analyse du temps de travail perdu | 4 |
-| **Total** | **10** |
-
-{{< /boite >}}
+{{< bareme >}}
 
 ## 8. Critères généraux d'évaluation {#criteres-generaux-d-evaluation}
 

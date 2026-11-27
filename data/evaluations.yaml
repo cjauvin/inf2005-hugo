@@ -1,0 +1,82 @@
+# Barèmes et pondérations des évaluations d'INF 2005.
+#
+# C'est la SEULE source de ces valeurs sur le site. Elles sont lues à la compilation par :
+#   - la feuille de route (pondération de chaque évaluation) ;
+#   - la présentation, la page Projet et les pages des examens (shortcode « ponderation ») ;
+#   - les pages des travaux pratiques : points dans le titre de chaque exercice et dans la table
+#     des matières (shortcode « points »), barème récapitulatif (shortcode « bareme »).
+#
+# Travaux pratiques et projet : la pondération, en % de la note finale, est le TOTAL DES POINTS de
+# leurs éléments (1 point = 1 %). Exemple : TP 1 noté 2, 2, 2, 2 au lieu de 1, 1, 1, 2 passe de 5 % à 8 %.
+# Examens : la pondération est donnée directement (champ « ponderation »).
+#
+# La compilation (hugo, hugo server) affiche un avertissement si le total n'est pas 100 %.
+# Les clés (travail-pratique-1, projet…) sont les noms des pages de content/docs/evaluation/.
+# Les points peuvent être décimaux (1.5), affichés « 1,5 point ».
+#
+# Ne sont PAS mis à jour automatiquement : les gabarits Word des TP (page Ressources), les sources
+# LaTeX des TP et du projet (travail_pratique_N/*.tex, Projet final/Projet_final.tex) et leurs PDF.
+
+travail-pratique-1:
+  elements:
+    - nom: "Exercice 1 - Identification des objets et classes"
+      points: 1
+    - nom: "Exercice 2 - Encapsulation et protection des données"
+      points: 1
+    - nom: "Exercice 3 - Héritage ou composition"
+      points: 1
+    - nom: "Exercice 4 - Mini-projet de conception orientée objet"
+      points: 2
+
+travail-pratique-2:
+  elements:
+    - nom: "Exercice 1 - Convertisseur de devises amélioré"
+      points: 1
+    - nom: "Exercice 2 - Table de multiplication contrôlée"
+      points: 2
+    - nom: "Exercice 3 - Carrés inférieurs à une limite"
+      points: 2
+    - nom: "Exercice 4 - Analyse du temps de travail perdu"
+      points: 2
+
+travail-pratique-3:
+  elements:
+    - nom: "Exercice 1 - Analyse de notes avec fonctions et tableaux"
+      points: 2
+    - nom: "Exercice 2 - Matrices et fonctions"
+      points: 2
+    - nom: "Exercice 3 - Tri, recherche et comparaisons"
+      points: 2
+    - nom: "Exercice 4 - Analyse de chaînes de caractères"
+      points: 2
+
+travail-pratique-4:
+  elements:
+    - nom: "Exercice 1 - Héritage et classes dérivées"
+      points: 2
+    - nom: "Exercice 2 - Fonctions virtuelles et polymorphisme"
+      points: 2
+    - nom: "Exercice 3 - Surcharge d'opérateurs et fonctions amies"
+      points: 2
+    - nom: "Exercice 4 - Système d'inventaire"
+      points: 4
+
+# Parties du projet final, comme dans l'énoncé (Projet final/Projet_final.tex).
+projet:
+  elements:
+    - nom: "Partie 1 - Analyse et conception orientée objet"
+      points: 4
+    - nom: "Partie 2 - Implémentation des classes et de l'héritage"
+      points: 4
+    - nom: "Partie 3 - Fonctionnalités principales de l'application"
+      points: 4
+    - nom: "Partie 4 - Fichiers, STL, tri et recherche"
+      points: 4
+    - nom: "Partie 5 - Tests, exécution et documentation"
+      points: 4
+
+examen-mi-session:
+  ponderation: 30
+
+examen-final:
+  ponderation: 20

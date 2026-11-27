@@ -1,0 +1,29 @@
+{{- /*
+  Balisage d'une boîte pédagogique, partagé par les shortcodes « boite » et « bareme ».
+  Contexte : dict "type" (type de boîte), "titre" (facultatif ; titre par défaut du type sinon),
+  "contenu" (HTML déjà rendu).
+*/ -}}
+{{- $titres := dict
+  "objectif"   "Objectifs d'apprentissage"
+  "definition" "Définition"
+  "important" "À retenir"
+  "remarque"  "Remarque pédagogique"
+  "attention" "Attention"
+  "exemple"   "Exemple"
+  "synthese"  "Synthèse"
+  "jupyter"   "Exécution dans Jupyter Notebook ou VS Code"
+  "code"      "Extrait / pseudo-code"
+  "consigne"  "Consignes générales"
+  "livrable"  "Livrables attendus"
+  "bareme"    "Barème d'évaluation"
+-}}
+{{- $type := .type | default "remarque" -}}
+{{- $titre := .titre | default (index $titres $type) -}}
+<div class="inf2005-boite inf2005-boite--{{ $type }}">
+  {{- with $titre }}
+  <div class="inf2005-boite-titre">{{ . }}</div>
+  {{- end }}
+  <div class="inf2005-boite-corps">
+{{ .contenu }}
+  </div>
+</div>

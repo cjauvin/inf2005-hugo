@@ -1,0 +1,20 @@
+{{- /*
+  Boîte « Barème d'évaluation » d'une évaluation : un élément par ligne, puis le total, d'après
+  data/evaluations.yaml. Le total est aussi la pondération (en %) d'un TP ou du projet.
+
+  Utilisation :
+    {{< bareme >}}                       → barème de l'évaluation de la page courante
+    {{< bareme "travail-pratique-1" >}}  → barème d'une évaluation nommée
+*/ -}}
+{{- $cle := .Get 0 | default .Page.File.ContentBaseName -}}
+{{- $e := index hugo.Data.evaluations $cle -}}
+{{- if not $e.elements -}}
+  {{- errorf "%s : l'évaluation « %s » n'a pas d'éléments dans data/evaluations.yaml" .Position $cle -}}
+{{- end -}}
+{{- $md := "| Élément évalué | Points |\n|---|---|\n" -}}
+{{- range $e.elements -}}
+  {{- $md = printf "%s| %s | %s |\n" $md .nom (partial "inf2005/nombre.html" .points) -}}
+{{- end -}}
+{{- $total := partial "inf2005/nombre.html" (partial "inf2005/ponderation.html" $cle) -}}
+{{- $md = printf "%s| **Total** | **%s** |\n" $md $total -}}
+{{- partial "inf2005/boite.html" (dict "type" "bareme" "contenu" ($md | .Page.RenderString (dict "display" "block"))) -}}

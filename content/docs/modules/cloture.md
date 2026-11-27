@@ -17,7 +17,7 @@ Le projet réunit les cinq modules dans une seule application que vous allez con
 Remettez d'abord le projet. Passez l'examen final seulement **après la remise du projet**.
 {{< /boite >}}
 
-La [feuille de route]({{< relref "/docs/a-propos/feuille-de-route" >}}) prévoit le projet aux semaines 13 et 14, et l'examen à la semaine 15.
+La [feuille de route]({{< relref "/docs/a-propos/feuille-de-route" >}}) prévoit le projet à la semaine 14, et l'examen final à la semaine 15.
 
 Comme pour les travaux pratiques, l'IA générative peut vous aider, mais vous devez pouvoir expliquer chaque ligne du code que vous remettez. Au besoin, relisez la section [L'IA générative dans ce cours]({{< relref "/docs/a-propos/presentation#lia-générative-dans-ce-cours" >}}).
 

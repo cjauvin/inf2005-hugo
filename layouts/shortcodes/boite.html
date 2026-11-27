@@ -11,28 +11,11 @@
             | synthese | jupyter | code | contenu | fiche
             | consigne | livrable | bareme (travaux pratiques)
     titre : (facultatif) remplace le titre par défaut du type.
+
+  Le balisage et les titres par défaut sont dans layouts/partials/inf2005/boite.html.
 */ -}}
-{{- $titres := dict
-  "objectif"   "Objectifs d'apprentissage"
-  "definition" "Définition"
-  "important" "À retenir"
-  "remarque"  "Remarque pédagogique"
-  "attention" "Attention"
-  "exemple"   "Exemple"
-  "synthese"  "Synthèse"
-  "jupyter"   "Exécution dans Jupyter Notebook ou VS Code"
-  "code"      "Extrait / pseudo-code"
-  "consigne"  "Consignes générales"
-  "livrable"  "Livrables attendus"
-  "bareme"    "Barème d'évaluation"
--}}
-{{- $type := .Get "type" | default "remarque" -}}
-{{- $titre := .Get "titre" | default (index $titres $type) -}}
-<div class="inf2005-boite inf2005-boite--{{ $type }}">
-  {{- with $titre }}
-  <div class="inf2005-boite-titre">{{ . }}</div>
-  {{- end }}
-  <div class="inf2005-boite-corps">
-{{ .InnerDeindent | .Page.RenderString (dict "display" "block") }}
-  </div>
-</div>
+{{- partial "inf2005/boite.html" (dict
+  "type" (.Get "type")
+  "titre" (.Get "titre")
+  "contenu" (.InnerDeindent | .Page.RenderString (dict "display" "block"))
+) -}}

@@ -13,7 +13,7 @@ weight: 40
 - Utilisez le [gabarit Travail pratique 4](../../a-propos/ressources/gabarits/INF2005_Travail-Pratique-4.docx) (format .docx) pour consigner certaines informations relatives à la résolution des exercices.
 - Insérez des commentaires (lignes précédées de `//` ou paragraphes délimités par `/*` et `*/`) dans vos programmes pour en décrire les différents éléments ou étapes.
 - Faites la preuve du bon fonctionnement de votre programme en fournissant dans le gabarit une ou plusieurs copie-écrans témoignant de l’exécution du programme, et des résultats obtenus.
-- Quand vous avez fini les exercices, finissez de remplir le gabarit, compressez (.zip) l’ensemble des fichiers sources C++ (un pour chacun des quatre exercices) ainsi que le fichier `inventaire.txt` généré à l’exercice 4 et déposez le tout sur le site de la TÉLUQ. Pour accéder au dépôt, rejoignez MaTÉLUQ puis En cours > INF 2005 > tableau présentant les différentes activités du cours.
+- Quand vous avez fini les exercices, finissez de remplir le gabarit, compressez (.zip) l’ensemble des fichiers sources C++ (un pour chacun des quatre exercices) ainsi que le fichier `inventaire.txt` généré à l’exercice 4 et déposez le tout sur le site du cours, à la [page de remise du travail pratique 4](https://ena.teluq.ca/mod/assign/view.php?id=22411).
 {{< /boite >}}
 
 {{< boite type="contenu" >}}
@@ -26,10 +26,10 @@ weight: 40
 - [2 Rappel : compiler et exécuter un fichier C++](#rappel-compiler-et-executer-un-fichier-c)
   - [2.1 Dans VS Code](#dans-vs-code)
   - [2.2 Dans Jupyter Notebook ou Google Colab](#dans-jupyter-notebook-ou-google-colab)
-- [3 Exercice 1 – Héritage et classes dérivées (3 pts)](#exercice-1-heritage-et-classes-derivees-3-pts)
-- [4 Exercice 2 – Fonctions virtuelles et polymorphisme (3 pts)](#exercice-2-fonctions-virtuelles-et-polymorphisme-3-pts)
-- [5 Exercice 3 – Surcharge d'opérateurs et fonctions amies (3 pts)](#exercice-3-surcharge-d-operateurs-et-fonctions-amies-3-pts)
-- [6 Exercice 4 – Système d'inventaire (6 pts)](#exercice-4-systeme-d-inventaire-6-pts)
+- [3 Exercice 1 – Héritage et classes dérivées ({{% points 1 %}})](#exercice-1-heritage-et-classes-derivees)
+- [4 Exercice 2 – Fonctions virtuelles et polymorphisme ({{% points 2 %}})](#exercice-2-fonctions-virtuelles-et-polymorphisme)
+- [5 Exercice 3 – Surcharge d'opérateurs et fonctions amies ({{% points 3 %}})](#exercice-3-surcharge-d-operateurs-et-fonctions-amies)
+- [6 Exercice 4 – Système d'inventaire ({{% points 4 %}})](#exercice-4-systeme-d-inventaire)
 - [7 Barème récapitulatif](#bareme-recapitulatif)
 - [8 Critères généraux d'évaluation](#criteres-generaux-d-evaluation)
 
@@ -94,7 +94,7 @@ g++ -std=c++17 -Wall -Wextra TP4_exercice1.cpp -o exercice1
 ./exercice1
 ```
 
-## 3. Exercice 1 – Héritage et classes dérivées (3 pts) {#exercice-1-heritage-et-classes-derivees-3-pts}
+## 3. Exercice 1 – Héritage et classes dérivées ({{% points 1 %}}) {#exercice-1-heritage-et-classes-derivees}
 
 On souhaite modéliser une application de gestion de personnes dans une université.
 
@@ -146,7 +146,7 @@ class Employe : public Personne {
 Fichier attendu : `TP4_exercice1.cpp`. Inclure une capture d'écran de l'exécution et une courte justification expliquant pourquoi l'héritage est pertinent dans cet exercice.
 {{< /boite >}}
 
-## 4. Exercice 2 – Fonctions virtuelles et polymorphisme (3 pts) {#exercice-2-fonctions-virtuelles-et-polymorphisme-3-pts}
+## 4. Exercice 2 – Fonctions virtuelles et polymorphisme ({{% points 2 %}}) {#exercice-2-fonctions-virtuelles-et-polymorphisme}
 
 On souhaite estimer le coût des déplacements effectués en ville au cours d'une journée. Chaque trajet peut afficher son mode de transport et calculer son prix. Les modes de transport considérés sont l'autobus, le taxi et le vélo en libre-service, avec les tarifs (fictifs) suivants :
 
@@ -196,7 +196,7 @@ Cet exercice vérifie la compréhension de la liaison dynamique. Le même appel,
 Fichier attendu : `TP4_exercice2.cpp`. Inclure une capture d'écran de l'exécution et une courte explication du rôle du mot clé `virtual`.
 {{< /boite >}}
 
-## 5. Exercice 3 – Surcharge d'opérateurs et fonctions amies (3 pts) {#exercice-3-surcharge-d-operateurs-et-fonctions-amies-3-pts}
+## 5. Exercice 3 – Surcharge d'opérateurs et fonctions amies ({{% points 3 %}}) {#exercice-3-surcharge-d-operateurs-et-fonctions-amies}
 
 On souhaite créer une classe `Fraction` permettant de manipuler des nombres rationnels.
 
@@ -256,7 +256,7 @@ Comparaison f1 == f4 : vrai
 Fichier attendu : `TP4_exercice3.cpp`. Inclure une capture d'écran de l'exécution et une courte explication de l'utilité de la surcharge d'opérateurs dans ce cas.
 {{< /boite >}}
 
-## 6. Exercice 4 – Système d'inventaire (6 pts) {#exercice-4-systeme-d-inventaire-6-pts}
+## 6. Exercice 4 – Système d'inventaire ({{% points 4 %}}) {#exercice-4-systeme-d-inventaire}
 
 On souhaite gérer un inventaire de produits à l'aide d'objets C++ et de la bibliothèque STL.
 
@@ -331,17 +331,7 @@ Fichier attendu : `TP4_exercice4.cpp`. Inclure une capture d'écran de l'exécut
 
 ## 7. Barème récapitulatif {#bareme-recapitulatif}
 
-{{< boite type="bareme" >}}
-
-| Élément évalué | Points |
-|---|---|
-| Exercice 1 – Héritage et classes dérivées | 3 |
-| Exercice 2 – Fonctions virtuelles et polymorphisme | 3 |
-| Exercice 3 – Surcharge d'opérateurs et fonctions amies | 3 |
-| Exercice 4 – Système d'inventaire | 6 |
-| **Total** | **15** |
-
-{{< /boite >}}
+{{< bareme >}}
 
 ## 8. Critères généraux d'évaluation {#criteres-generaux-d-evaluation}
 

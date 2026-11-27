@@ -30,6 +30,7 @@ bookHref: "docs/a-propos/presentation/"
 - [Travail pratique 1]({{< relref "/docs/evaluation/travail-pratique-1" >}})
 - [Travail pratique 2]({{< relref "/docs/evaluation/travail-pratique-2" >}})
 - [Travail pratique 3]({{< relref "/docs/evaluation/travail-pratique-3" >}})
+- [Examen mi-session]({{< relref "/docs/evaluation/examen-mi-session" >}})
 - [Travail pratique 4]({{< relref "/docs/evaluation/travail-pratique-4" >}})
 - [Projet]({{< relref "/docs/evaluation/projet" >}})
 - [Examen final]({{< relref "/docs/evaluation/examen-final" >}})

@@ -11,7 +11,7 @@ weight: 10
 
 {{< boite type="consigne" titre="Consignes de remise" >}}
 - Utilisez le [gabarit Travail pratique 1](../../a-propos/ressources/gabarits/INF2005_Travail-Pratique-1.docx) (format .docx) pour consigner certaines informations relatives à la résolution des exercices.
-- Quand vous avez fini les exercices, finissez de remplir le gabarit et déposez-le sur le site de la TÉLUQ. Pour accéder au dépôt, rejoignez MaTÉLUQ puis En cours > INF 2005 > tableau présentant les différentes activités du cours.
+- Quand vous avez fini les exercices, finissez de remplir le gabarit et déposez-le sur le site du cours, à la [page de remise du travail pratique 1](https://ena.teluq.ca/mod/assign/view.php?id=22384).
 {{< /boite >}}
 
 {{< boite type="contenu" >}}
@@ -21,10 +21,10 @@ weight: 10
 ## Table des matières {#table-des-matieres}
 
 - [1 Présentation du travail pratique](#presentation-du-travail-pratique)
-- [2 Exercice 1 – Identifier les objets d'un système (2 pts)](#exercice-1-identifier-les-objets-d-un-systeme-2-pts)
-- [3 Exercice 2 – Encapsulation (2 pts)](#exercice-2-encapsulation-2-pts)
-- [4 Exercice 3 – Héritage ou composition ? (2 pts)](#exercice-3-heritage-ou-composition-2-pts)
-- [5 Exercice 4 – Conception orientée objet (4 pts)](#exercice-4-conception-orientee-objet-4-pts)
+- [2 Exercice 1 – Identifier les objets d'un système ({{% points 1 %}})](#exercice-1-identifier-les-objets-d-un-systeme)
+- [3 Exercice 2 – Encapsulation ({{% points 2 %}})](#exercice-2-encapsulation)
+- [4 Exercice 3 – Héritage ou composition ? ({{% points 3 %}})](#exercice-3-heritage-ou-composition)
+- [5 Exercice 4 – Conception orientée objet ({{% points 4 %}})](#exercice-4-conception-orientee-objet)
 - [6 Barème récapitulatif](#bareme-recapitulatif)
 
 ## 1. Présentation du travail pratique {#presentation-du-travail-pratique}
@@ -43,7 +43,7 @@ Ce travail pratique porte sur les fondements du module 1. Il ne s'agit pas seule
 
 {{< /boite >}}
 
-## 2. Exercice 1 – Identifier les objets d'un système (2 pts) {#exercice-1-identifier-les-objets-d-un-systeme-2-pts}
+## 2. Exercice 1 – Identifier les objets d'un système ({{% points 1 %}}) {#exercice-1-identifier-les-objets-d-un-systeme}
 
 On souhaite concevoir une application de gestion d'une bibliothèque universitaire.
 
@@ -67,7 +67,7 @@ La bibliothèque contient des livres, des étudiants, ainsi que des emprunts. Un
 | &nbsp; |  |  |
 {{< /tableau >}}
 
-## 3. Exercice 2 – Encapsulation (2 pts) {#exercice-2-encapsulation-2-pts}
+## 3. Exercice 2 – Encapsulation ({{% points 2 %}}) {#exercice-2-encapsulation}
 
 Un étudiant propose la classe suivante pour gérer la billetterie d'un spectacle :
 
@@ -100,7 +100,7 @@ Dans cet exemple, un spectacle est créé avec 200 places disponibles. La vente 
 3. Ajouter deux méthodes pertinentes à cette conception.
 4. Expliquez comment votre nouvelle conception contribue à préserver l'intégrité des données et à améliorer la fiabilité de l'application.
 
-## 4. Exercice 3 – Héritage ou composition ? (2 pts) {#exercice-3-heritage-ou-composition-2-pts}
+## 4. Exercice 3 – Héritage ou composition ? ({{% points 3 %}}) {#exercice-3-heritage-ou-composition}
 
 Pour chaque situation, indiquez s'il est préférable d'utiliser une relation d'héritage ou une relation de composition. Justifiez chaque réponse.
 
@@ -114,7 +114,7 @@ Pour chaque situation, indiquez s'il est préférable d'utiliser une relation d'
 | Un train comporte plusieurs wagons. |  |  |
 {{< /tableau >}}
 
-## 5. Exercice 4 – Conception orientée objet (4 pts) {#exercice-4-conception-orientee-objet-4-pts}
+## 5. Exercice 4 – Conception orientée objet ({{% points 4 %}}) {#exercice-4-conception-orientee-objet}
 
 On souhaite concevoir une application de jeu vidéo simple.
 
@@ -161,14 +161,4 @@ Pour cet exercice, la réponse doit contenir :
 
 ## 6. Barème récapitulatif {#bareme-recapitulatif}
 
-{{< boite type="bareme" >}}
-
-| Élément évalué | Points |
-|---|---|
-| Exercice 1 – Identification des objets et classes | 2 |
-| Exercice 2 – Encapsulation et protection des données | 2 |
-| Exercice 3 – Héritage ou composition | 2 |
-| Exercice 4 – Mini-projet de conception orientée objet | 4 |
-| **Total** | **10** |
-
-{{< /boite >}}
+{{< bareme >}}

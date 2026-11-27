@@ -1,0 +1,9 @@
+{{- /*
+  Pondération d'une évaluation, en % de la note finale, calculée d'après data/evaluations.yaml.
+
+  Utilisation :
+    {{< ponderation "travail-pratique-1" >}}   → « 5 % »
+    {{< ponderation >}}                        → pondération de l'évaluation de la page courante
+*/ -}}
+{{- $cle := .Get 0 | default .Page.File.ContentBaseName -}}
+{{- print (partial "inf2005/nombre.html" (partial "inf2005/ponderation.html" $cle)) " %" -}}
