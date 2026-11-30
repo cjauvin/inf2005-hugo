@@ -33,6 +33,7 @@ bookCollapseSection: true
 - [1 Des objets aux classes C++ : première mise en pratique](#des-objets-aux-classes-c-premiere-mise-en-pratique)
   - [1.1 Pourquoi créer une classe ?](#pourquoi-creer-une-classe)
   - [1.2 Première classe : l'exemple d'un article](#premiere-classe-l-exemple-d-un-article)
+    - [1.2.1 Le mot clé explicit](#le-mot-cle-explicit)
   - [1.3 Exercice guidé : modifier puis vérifier](#exercice-guide-modifier-puis-verifier)
 - [2 Héritage simple et classe dérivée](#heritage-simple-et-classe-derivee)
   - [2.1 La déclaration](#la-declaration)
@@ -145,6 +146,38 @@ Le mot clé `class` décrit le type; la déclaration `Article livre(...);` crée
 - Un accesseur qui renvoie une référence non constante vers un attribut privé, par exemple `std::string& getNom()`, permet de modifier cet attribut de l'extérieur, comme s'il était public. Un accesseur renvoie plutôt une copie ou une référence constante, par exemple `const std::string& getNom() const`.
 
 {{< /boite >}}
+
+#### 1.2.1. Le mot clé explicit {#le-mot-cle-explicit}
+
+Un constructeur qui peut être appelé avec un seul argument sert aussi, par défaut, à **convertir automatiquement** une valeur de ce type en objet. Dans l'exemple ci-dessous, sans le mot clé `explicit`, l'appel `afficher(25)` compilerait : le compilateur créerait en silence un objet `Panier` temporaire de capacité 25, ce qui n'est probablement pas l'intention de la personne qui a écrit cet appel. Placé devant le constructeur, `explicit` interdit cette conversion implicite : l'objet doit être créé de façon visible, par exemple avec `Panier(25)`. Déclarez donc `explicit` les constructeurs à un seul paramètre, sauf si la conversion automatique est réellement voulue.
+
+```cpp {linenos=table}
+#include <iostream>
+
+class Panier {
+private:
+    int capacite;
+
+public:
+    explicit Panier(int c) : capacite(c) {}
+
+    int getCapacite() const {
+        return capacite;
+    }
+};
+
+void afficher(const Panier& p) {
+    std::cout << "Capacite : " << p.getCapacite() << '\n';
+}
+
+int main() {
+    Panier p(10);          // correct : appel direct du constructeur
+    afficher(p);
+    // afficher(25);       // erreur : la conversion de 25 en Panier est interdite
+    afficher(Panier(25));  // correct : la conversion est demandée explicitement
+    return 0;
+}
+```
 
 ### 1.3. Exercice guidé : modifier puis vérifier {#exercice-guide-modifier-puis-verifier}
 

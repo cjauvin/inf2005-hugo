@@ -66,6 +66,7 @@ bookCollapseSection: true
   - [6.1 La boucle while](#la-boucle-while)
   - [6.2 La boucle do/while](#la-boucle-do-while)
   - [6.3 La boucle for](#la-boucle-for)
+    - [6.3.1 La boucle for par intervalle](#la-boucle-for-par-intervalle)
   - [6.4 Suivre l'exécution pas à pas](#suivre-l-execution-pas-a-pas)
   - [6.5 Modifier le contrôle : break, continue, return](#modifier-le-controle-break-continue-return)
 - [7 Activités de consolidation et synthèse](#activites-de-consolidation-et-synthese)
@@ -858,6 +859,45 @@ int main()
 ```
 
 {{< figure-cours src="figures/figure_boucle_for.svg" numero="4" legende="Principe général d'une boucle contrôlée par une variable." alt="Principe général d'une boucle contrôlée par une variable." largeur="63%" >}}
+
+**La boucle for par intervalle**
+
+Depuis C++11, une seconde forme de `for`, appelée boucle *par intervalle* (*range-based for*), parcourt directement tous les éléments d'une suite de valeurs, du premier au dernier :
+
+{{< boite type="code" titre="Syntaxe" >}}
+
+```cpp
+for (type element : suite)
+{
+    instructions;
+}
+```
+
+{{< /boite >}}
+
+Elle se lit « pour chaque `element` de `suite` ». À chaque tour, la variable `element` reçoit une *copie* de l'élément suivant, et le corps de la boucle s'exécute avec cette valeur. La boucle s'arrête d'elle-même après le dernier élément : il n'y a ni initialisation, ni condition, ni progression à écrire. Le type de la variable doit correspondre à celui des éléments.
+
+```cpp {linenos=table}
+#include <iostream>
+
+int main()
+{
+    int somme = 0;
+    for (int note : {12, 7, 20, 15})
+    {
+        std::cout << "Note : " << note << '\n';
+        somme += note;
+    }
+    std::cout << "Somme : " << somme << '\n';
+    return 0;
+}
+```
+
+La variable `note` vaut successivement 12, 7, 20 et 15. Le programme affiche les quatre notes, puis `Somme : 54`.
+
+{{< boite type="remarque" titre="Remarque" >}}
+Cette forme sert surtout à parcourir les tableaux (module 3) et les conteneurs de la bibliothèque standard, comme `std::vector` (module 4). Quand le numéro du tour est utile, par exemple pour afficher « Note 1 », « Note 2 », etc., ou pour ne parcourir qu'une partie des éléments, la forme classique avec un compteur reste nécessaire.
+{{< /boite >}}
 
 ### 6.4. Suivre l'exécution pas à pas {#suivre-l-execution-pas-a-pas}
 

@@ -41,6 +41,10 @@ bookCollapseSection: true
 - [4 Déclaration et surcharge des fonctions](#declaration-et-surcharge-des-fonctions)
   - [4.1 La déclaration d'une fonction (prototype)](#la-declaration-d-une-fonction-prototype)
   - [4.2 La surcharge des fonctions](#la-surcharge-des-fonctions)
+  - [4.3 Organiser un programme en plusieurs fichiers](#organiser-un-programme-en-plusieurs-fichiers)
+    - [4.3.1 Le rôle des fichiers .h et .cpp](#le-role-des-fichiers-h-et-cpp)
+    - [4.3.2 Ce que voit le compilateur](#ce-que-voit-le-compilateur)
+    - [4.3.3 La garde d'inclusion](#la-garde-d-inclusion)
 - [5 Tableaux](#tableaux)
   - [5.1 Déclaration, initialisation et parcours](#declaration-initialisation-et-parcours)
   - [5.2 Passer un tableau à une fonction](#passer-un-tableau-a-une-fonction)
@@ -334,7 +338,7 @@ Supprimez temporairement le prototype, sans déplacer la définition. Essayez de
 {{< /boite >}}
 
 {{< boite type="remarque" titre="Bonne pratique" >}}
-Dans un projet plus important, les déclarations de fonctions sont souvent placées dans des fichiers d'en-tête `.h` ou `.hpp`, tandis que les définitions sont placées dans des fichiers `.cpp`. Cette organisation sera détaillée ultérieurement.
+Dans un projet plus important, les déclarations de fonctions sont souvent placées dans des fichiers d'en-tête `.h` ou `.hpp`, tandis que les définitions sont placées dans des fichiers `.cpp`. Cette organisation est détaillée à la fin de cette section.
 {{< /boite >}}
 
 ### 4.2. La surcharge des fonctions {#la-surcharge-des-fonctions}
@@ -376,6 +380,93 @@ int main()
 
 {{< boite type="attention" >}}
 Deux appels peuvent être ambigus si plusieurs surcharges sont également pertinentes. Les valeurs par défaut peuvent aussi créer des ambiguïtés. Par exemple, deux définitions qui ne diffèrent que par le type de retour ne constituent pas des surcharges valides.
+{{< /boite >}}
+
+### 4.3. Organiser un programme en plusieurs fichiers {#organiser-un-programme-en-plusieurs-fichiers}
+
+Quand un programme grandit, on répartit ses fonctions dans plusieurs fichiers. Le C++ distingue deux sortes de fichiers : les **fichiers d'en-tête** (`.h` ou `.hpp`) et les **fichiers source** (`.cpp`).
+
+#### 4.3.1. Le rôle des fichiers .h et .cpp {#le-role-des-fichiers-h-et-cpp}
+
+Un fichier d'en-tête contient des **déclarations** : les prototypes des fonctions, ainsi que les constantes à partager. Il décrit *ce qui existe*, sans dire comment c'est fait. Un fichier source contient les **définitions**, c'est-à-dire le corps des fonctions. Le programme ci-dessous calcule l'aire et le périmètre d'un cercle à l'aide de trois fichiers.
+
+Les déclarations dans le fichier geometrie.h : 
+
+```cpp {linenos=table}
+#ifndef GEOMETRIE_H
+#define GEOMETRIE_H
+
+const double PI = 3.14159;
+
+double aireCercle(double rayon);
+double perimetreCercle(double rayon);
+
+#endif
+```
+
+Les définitions dans le fichier geometrie.cpp :
+
+```cpp {linenos=table}
+#include "geometrie.h"
+
+double aireCercle(double rayon)
+{
+    return PI * rayon * rayon;
+}
+
+double perimetreCercle(double rayon)
+{
+    return 2 * PI * rayon;
+}
+```
+
+L'utilisation dans le fichier main.cpp :
+
+```cpp {linenos=table}
+#include <iostream>
+#include "geometrie.h"
+
+int main()
+{
+    double rayon = 3.0;
+    std::cout << "Aire : " << aireCercle(rayon) << '\n';
+    std::cout << "Perimetre : " << perimetreCercle(rayon) << '\n';
+    return 0;
+}
+```
+
+La portée de chaque fichier découle de cette organisation. Tout ce qui est déclaré dans `geometrie.h` est connu de chaque fichier `.cpp` qui l'inclut (avec `#include`) : `main.cpp` peut appeler `aireCercle()` sans connaître son corps. À l'inverse, une fonction définie dans `geometrie.cpp` sans être déclarée dans l'en-tête n'est connue que de ce fichier, comme une fonction auxiliaire interne. L'en-tête joue donc le rôle d'une *interface* : il présente aux autres fichiers ce qu'ils peuvent utiliser. Les guillemets de `#include "geometrie.h"` désignent un en-tête du projet, cherché d'abord dans le dossier du fichier ; les chevrons de `#include <iostream>` désignent un en-tête de la bibliothèque standard.
+
+#### 4.3.2. Ce que voit le compilateur {#ce-que-voit-le-compilateur}
+
+La construction du programme se déroule en trois étapes.
+
+1. **Le préprocesseur** traite les lignes qui commencent par `#`. Une directive `#include` est remplacée, mot pour mot, par le contenu du fichier inclus. Le résultat, c'est-à-dire un fichier `.cpp` accompagné du contenu de tous ses en-têtes, s'appelle une **unité de traduction**.
+2. **Le compilateur** traduit chaque unité de traduction *séparément*, en un fichier objet. En compilant `main.cpp`, il ne voit jamais `geometrie.cpp` : il lui suffit de connaître le prototype de `aireCercle()` pour vérifier que l'appel est correct.
+3. **L'éditeur de liens** (*linker*) assemble ensuite les fichiers objets en un seul exécutable. C'est lui qui relie l'appel de `aireCercle()`, dans `main.cpp`, à sa définition, dans `geometrie.cpp`.
+
+On compile donc tous les fichiers `.cpp` du projet, mais jamais les fichiers `.h`, qui sont déjà copiés dans les fichiers source :
+
+```bash
+g++ -std=c++17 -Wall -Wextra main.cpp geometrie.cpp -o cercle
+```
+
+Cette séparation explique deux familles d'erreurs. Une fonction appelée sans être déclarée produit une **erreur de compilation**. Une fonction déclarée mais définie nulle part, par exemple si l'on oublie `geometrie.cpp` dans la commande, produit une **erreur d'édition des liens** (*undefined reference*) : la compilation de chaque fichier a réussi, mais l'éditeur de liens ne trouve pas la définition.
+
+#### 4.3.3. La garde d'inclusion {#la-garde-d-inclusion}
+
+Un même en-tête peut être inclus plusieurs fois dans une unité de traduction, souvent sans que ce soit visible. Supposons qu'un second en-tête, `mesures.h`, inclue lui aussi `geometrie.h`. Si `main.cpp` inclut `geometrie.h` et `mesures.h`, le préprocesseur copie deux fois le contenu de `geometrie.h` dans la même unité de traduction : la constante `PI` y est alors définie deux fois, et la compilation échoue avec une erreur de **redéfinition**.
+
+La **garde d'inclusion** empêche ce problème. Ce sont les trois directives qui entourent le contenu de `geometrie.h` :
+
+- `#ifndef GEOMETRIE_H` (*if not defined*) : le contenu qui suit n'est conservé que si le symbole `GEOMETRIE_H` n'est pas encore défini ;
+- `#define GEOMETRIE_H` : définit ce symbole dès la première inclusion ;
+- `#endif` : marque la fin du bloc conditionnel.
+
+À la première inclusion, `GEOMETRIE_H` n'existe pas : le contenu est copié et le symbole est défini. À la deuxième inclusion, le symbole existe déjà : le préprocesseur saute tout le contenu jusqu'à `#endif`. Le nom du symbole est libre, mais il doit être unique dans le projet ; par convention, on reprend le nom du fichier en majuscules. Beaucoup de compilateurs acceptent aussi la directive `#pragma once`, placée en première ligne de l'en-tête, qui produit le même effet en une seule ligne ; elle est très répandue, mais ne fait pas partie de la norme C++.
+
+{{< boite type="remarque" titre="Bonne pratique" >}}
+Placez une garde d'inclusion dans chaque fichier d'en-tête, même s'il n'est inclus qu'une fois pour l'instant. Une garde protège seulement une unité de traduction contre une double inclusion. Elle ne permet pas de placer la définition d'une fonction ordinaire dans un en-tête inclus par plusieurs fichiers `.cpp` : chaque fichier en recevrait une copie, et l'éditeur de liens signalerait une définition multiple. Les corps des fonctions restent donc dans les fichiers `.cpp`.
 {{< /boite >}}
 
 ## 5. Tableaux {#tableaux}
